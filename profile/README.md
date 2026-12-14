@@ -4,6 +4,7 @@
 
 When an agent moves from your docs to your API or calls an MCP tool, Agentrail connects the steps your systems record. You can follow what the agent tried, inspect errors and retries, and use that evidence to decide what to fix. Readiness scans help you find problems on your public site, docs, and API before an agent runs into them.
 
+[![agentrail-cli on npm](https://img.shields.io/npm/v/agentrail-cli?label=agentrail-cli)](https://www.npmjs.com/package/agentrail-cli)
 [![agentrail-node on npm](https://img.shields.io/npm/v/agentrail-node?label=agentrail-node)](https://www.npmjs.com/package/agentrail-node)
 [![agentrail-python on PyPI](https://img.shields.io/pypi/v/agentrail-python?label=agentrail-python)](https://pypi.org/project/agentrail-python/)
 [![agentrail-go reference](https://pkg.go.dev/badge/github.com/agentrail-co/agentrail-go.svg)](https://pkg.go.dev/github.com/agentrail-co/agentrail-go)
@@ -32,20 +33,18 @@ The Node, Go and Python SDKs offer the same features: incoming and outgoing HTTP
 
 ## CLI for terminals and coding agents
 
-The [Agentrail CLI](https://github.com/agentrail-co/agentrail-cli) gives terminals and coding agents access to the tools available to their workspace role. It is not on npm yet: the `agentrail-cli` package there is a placeholder with no executable. To try the CLI, build it from source with Node.js 24 and pnpm 11.20.0:
+The [Agentrail CLI](https://www.npmjs.com/package/agentrail-cli) gives terminals and coding agents access to the tools available to their workspace role (requires Node.js 22.12.0 or newer):
 
 ```sh
-git clone --depth 1 https://github.com/agentrail-co/agentrail-cli.git
-cd agentrail-cli
-pnpm install --frozen-lockfile
-pnpm build
-node dist/cli.js --help
+npm install -g agentrail-cli@latest
+agentrail login
+agentrail tools
 ```
 
-If you're working with a coding agent, the [Agentrail skill](https://github.com/agentrail-co/agentrail-cli/blob/main/skills/agentrail/SKILL.md) walks through readiness scans, simulations, and feedback.
+Install `agentrail-cli` (never a bare `agentrail` package). To set up the Agentrail skill and MCP server for Claude Code, Codex, or Cursor, run `agentrail agent setup` or see the [CLI documentation](https://www.agentrail.co/docs/cli/introduction).
 
 ## Explore and contribute
 
 Need an app to experiment with? Start with the [Next.js starter](https://github.com/agentrail-co/starter-nextjs), or try a fuller example: [Kanbo](https://github.com/agentrail-co/kanbo-nextjs) for task boards, [Shelfwise](https://github.com/agentrail-co/shelfwise-nextjs) for a bookshop, or [Tally](https://github.com/agentrail-co/tally-nextjs) for invoicing.
 
-Found something that could work better? Open an issue in the repository it belongs to: [JavaScript SDKs](https://github.com/agentrail-co/agentrail-js/issues), [Go SDK](https://github.com/agentrail-co/agentrail-go/issues), [Python SDK](https://github.com/agentrail-co/agentrail-python/issues) or [CLI](https://github.com/agentrail-co/agentrail-cli/issues). A minimal reproduction, the package version or commit, and the result you expected are a useful starting point. Pull requests are welcome.
+Found something that could work better? Open an issue in the repository it belongs to: [JavaScript SDKs](https://github.com/agentrail-co/agentrail-js/issues), [Go SDK](https://github.com/agentrail-co/agentrail-go/issues), [Python SDK](https://github.com/agentrail-co/agentrail-python/issues), or [CLI](https://github.com/agentrail-co/agentrail-cli/issues). A minimal reproduction, the package version or commit, and the result you expected are a useful starting point. Pull requests are welcome.
