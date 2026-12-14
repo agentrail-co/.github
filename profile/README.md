@@ -1,51 +1,54 @@
 # Agentrail
 
-**See how AI agents use your product and where they get stuck.**
+We build open-source tools for teams shipping with AI agents:
 
-When an agent moves from your docs to your API or calls an MCP tool, Agentrail connects the steps your systems record. You can follow what the agent tried, inspect errors and retries, and use that evidence to decide what to fix. Readiness scans help you find problems on your public site, docs, and API before an agent runs into them.
+- **[Agentrail](https://www.agentrail.co/)** shows how AI agents use your product and where they get stuck — checking whether agents can read your docs, then following their steps from a quickstart page to a failed API request or MCP tool call. ([Quickstart](https://www.agentrail.co/docs/quickstart) · [Docs](https://www.agentrail.co/docs) · [API reference](https://www.agentrail.co/docs/api-reference/introduction))
+- **[Software Factory](https://github.com/agentrail-co/software-factory)** runs coding agents in isolated sandboxes with zero write credentials, verifies every change with offline gates, and binds human approval to the exact commit you reviewed. ([Docs](https://github.com/agentrail-co/software-factory/blob/main/docs/README.md) · [Latest release](https://github.com/agentrail-co/software-factory/releases/tag/v0.2.1) · [Discord](https://discord.gg/sH6g2jAQk))
 
-[![agentrail-node on npm](https://img.shields.io/npm/v/agentrail-node?label=agentrail-node)](https://www.npmjs.com/package/agentrail-node)
-[![agentrail-python on PyPI](https://img.shields.io/pypi/v/agentrail-python?label=agentrail-python)](https://pypi.org/project/agentrail-python/)
-[![agentrail-go reference](https://pkg.go.dev/badge/github.com/agentrail-co/agentrail-go.svg)](https://pkg.go.dev/github.com/agentrail-co/agentrail-go)
+## Start contributing
 
-[Website](https://www.agentrail.co/) · [Documentation](https://www.agentrail.co/docs) · [Docs for agents (`llms.txt`)](https://www.agentrail.co/docs/llms.txt)
+Pick the repository that matches your stack, get the local tests running, and check open issues before starting a larger change.
 
-## Get started
+| Repository | What it covers | Guide | Local setup | Issues |
+| --- | --- | --- | --- | --- |
+| [`software-factory`](https://github.com/agentrail-co/software-factory) | Control plane, CLI, web UI, sandbox adapters, harness drivers, offline gates, domain packs (TypeScript / Bun + Node 24, Go) | [Guide](https://github.com/agentrail-co/software-factory/blob/main/CONTRIBUTING.md) · [Roadmap](https://github.com/agentrail-co/software-factory/blob/main/docs/roadmap.md) | [Quickstart](https://github.com/agentrail-co/software-factory#quickstart) · [Checks](https://github.com/agentrail-co/software-factory#contributing) | [`good first issue`](https://github.com/agentrail-co/software-factory/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [`help wanted`](https://github.com/agentrail-co/software-factory/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) |
+| [`agentrail-js`](https://github.com/agentrail-co/agentrail-js) | Edge, Browser, Node.js, CLI, and Core SDKs (TypeScript / pnpm) | [Guide](https://github.com/agentrail-co/agentrail-js/blob/main/CONTRIBUTING.md) | [Development](https://github.com/agentrail-co/agentrail-js/blob/main/CONTRIBUTING.md#development) | [Issues](https://github.com/agentrail-co/agentrail-js/issues) |
+| [`agentrail-go`](https://github.com/agentrail-co/agentrail-go) | Go SDK for HTTP, MCP, and Actor Trust (Go) | [Guide](https://github.com/agentrail-co/agentrail-go/blob/main/CONTRIBUTING.md) | [Development](https://github.com/agentrail-co/agentrail-go/blob/main/CONTRIBUTING.md#development) | [Issues](https://github.com/agentrail-co/agentrail-go/issues) |
+| [`agentrail-python`](https://github.com/agentrail-co/agentrail-python) | Python SDK for FastAPI, Django, Flask, ASGI/WSGI, and MCP (Python / uv) | [Guide](https://github.com/agentrail-co/agentrail-python/blob/main/CONTRIBUTING.md) | [Development](https://github.com/agentrail-co/agentrail-python/blob/main/CONTRIBUTING.md#development) | [Issues](https://github.com/agentrail-co/agentrail-python/issues) |
+| [`agentrail-skills`](https://github.com/agentrail-co/agentrail-skills) | Standalone Agent Skills and interactive installer (Node.js) | [Guide](https://github.com/agentrail-co/agentrail-skills/blob/main/CONTRIBUTING.md) | [Add a skill](https://github.com/agentrail-co/agentrail-skills/blob/main/CONTRIBUTING.md#add-a-skill) | [Issues](https://github.com/agentrail-co/agentrail-skills/issues) |
 
-- **Run your first scan.** Follow the [quickstart](https://www.agentrail.co/docs/quickstart) to set up a workspace and get your first agent readiness score.
-- **Follow real activity.** Start with the [Journeys guide](https://www.agentrail.co/docs/guides/journeys), then instrument the parts of your product you want to observe.
-- **Build against the public API.** See the [API reference](https://www.agentrail.co/docs/api-reference/introduction) for readiness scans, leaderboard data, and agent feedback.
+### Good first picks
 
-## SDKs
+Most labeled contributor tasks live in [`software-factory`](https://github.com/agentrail-co/software-factory). These open `good first issue` + `help wanted` picks need no model API keys or live agent accounts — check for linked PRs before starting, run `bun run check`, and sign off commits with `git commit -s`:
 
-Install the SDK for each part of your stack you want to observe. Every SDK sends to the same workspace, and Agentrail links what they record into one journey.
+- **Docs:** [Add a first-PR walkthrough to the contributor guide (`#82`)](https://github.com/agentrail-co/software-factory/issues/82)
+- **TypeScript / CLI:** [Add Rust (`Cargo.toml`) stack detection to `factory init` (`#99`)](https://github.com/agentrail-co/software-factory/issues/99) or [Java/Kotlin and Ruby stack detection (`#100`)](https://github.com/agentrail-co/software-factory/issues/100)
+- **CLI ergonomics:** [Add `factory completion <bash|zsh|fish>` shell completions (`#102`)](https://github.com/agentrail-co/software-factory/issues/102)
+- **Offline gates (YAML):** [Add example Gate definitions for Semgrep, Trivy, and dependency license checks (`#96`)](https://github.com/agentrail-co/software-factory/issues/96)
+- **Docker & CI:** [Add starter offline verifier Dockerfiles for Rust, Java, and Ruby (`#95`)](https://github.com/agentrail-co/software-factory/issues/95) or [add a GitLab CI template and guide for `factory gate run` (`#104`)](https://github.com/agentrail-co/software-factory/issues/104)
 
-| Where it runs | Package | Install | Guide |
+Looking for a larger feature? Browse all [`help wanted`](https://github.com/agentrail-co/software-factory/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) issues (such as [local Ollama and OpenAI-compatible providers (`#91`)](https://github.com/agentrail-co/software-factory/issues/91) or an [Aider/Goose harness adapter (`#105`)](https://github.com/agentrail-co/software-factory/issues/105)), or ask in [Discord](https://discord.gg/sH6g2jAQk). For the SDKs and skills repositories, open an issue with a reproduction or proposal — pull requests are welcome across all five repos.
+
+## SDKs, skills, and releases
+
+- **Agentrail SDKs** ([Journeys guide](https://www.agentrail.co/docs/guides/journeys)): [Edge](https://www.agentrail.co/docs/guides/journeys-edge), [Browser](https://www.agentrail.co/docs/guides/journeys-browser), [Node.js](https://www.agentrail.co/docs/guides/journeys-node), [JavaScript CLI](https://www.agentrail.co/docs/guides/journeys-cli) (built on [`agentrail-core`](https://github.com/agentrail-co/agentrail-js/tree/main/packages/core)), [Go](https://www.agentrail.co/docs/guides/journeys-go), and [Python](https://www.agentrail.co/docs/guides/journeys-python).
+- **Agentrail skills & CLI:** [`agentrail-getting-started`](https://github.com/agentrail-co/agentrail-skills/blob/main/skills/agentrail-getting-started/SKILL.md) and [`agentrail-check-readiness`](https://github.com/agentrail-co/agentrail-skills/blob/main/skills/agentrail-check-readiness/SKILL.md) (`npx agentrail-skills@latest`); [Agentrail CLI](https://www.agentrail.co/docs/cli/introduction) and the [`agentrail` skill](https://github.com/agentrail-co/agentrail-cli/blob/main/skills/agentrail/SKILL.md) (`agentrail agent setup`).
+- **Software Factory skills & workflows:** [`factory-config`](https://github.com/agentrail-co/software-factory/blob/main/skills/factory-config/SKILL.md), the [issue-to-PR example](https://github.com/agentrail-co/software-factory/blob/main/examples/workflows/dev.issue-to-pr.yaml), and [domain packs](https://github.com/agentrail-co/software-factory/tree/main/packs) for [turning specs into issues](https://github.com/agentrail-co/software-factory/blob/main/packs/pm/skills/pm/SKILL.md), [checking Figma and Storybook changes](https://github.com/agentrail-co/software-factory/blob/main/packs/design/skills/design/SKILL.md), and [planning Terraform changes](https://github.com/agentrail-co/software-factory/blob/main/packs/devops/skills/devops/SKILL.md).
+
+<details>
+<summary>Release versions and registry packages</summary>
+
+| Component | Packages | GitHub release | Registry |
 | --- | --- | --- | --- |
-| In front of your site (Cloudflare Workers, Vercel, any Fetch API runtime) | [`agentrail-edge`](https://www.npmjs.com/package/agentrail-edge) | `npm install agentrail-edge` | [Install the edge](https://www.agentrail.co/docs/guides/journeys-edge) |
-| On your pages | [`agentrail-browser`](https://www.npmjs.com/package/agentrail-browser) | a script tag, or `npm install agentrail-browser` | [Install the browser script](https://www.agentrail.co/docs/guides/journeys-browser) |
-| Node.js servers | [`agentrail-node`](https://www.npmjs.com/package/agentrail-node) | `npm install agentrail-node` | [Install the Node SDK](https://www.agentrail.co/docs/guides/journeys-node) |
-| Go servers | [`agentrail-go`](https://github.com/agentrail-co/agentrail-go) | `go get github.com/agentrail-co/agentrail-go@latest` | [Install the Go SDK](https://www.agentrail.co/docs/guides/journeys-go) |
-| Python servers (FastAPI, Django, Flask, any ASGI or WSGI app) | [`agentrail-python`](https://github.com/agentrail-co/agentrail-python) | `pip install agentrail-python` | [Install the Python SDK](https://www.agentrail.co/docs/guides/journeys-python) |
+| Software Factory | `factory` CLI & control plane | [v0.2.1](https://github.com/agentrail-co/software-factory/releases/tag/v0.2.1) | — |
+| JavaScript SDKs | `agentrail-edge`, `agentrail-browser`, `agentrail-node`, `agentrail-cli-sdk`, `agentrail-core` | [v0.7.1](https://github.com/agentrail-co/agentrail-js/releases/tag/v0.7.1) | npm `0.7.0` |
+| Go SDK | `agentrail-go` | [v0.7.1](https://github.com/agentrail-co/agentrail-go/releases/tag/v0.7.1) | [Go v0.7.1](https://pkg.go.dev/github.com/agentrail-co/agentrail-go@v0.7.1) |
+| Python SDK | `agentrail-python` | [v0.6.1](https://github.com/agentrail-co/agentrail-python/releases/tag/v0.6.1) | [PyPI 0.6.0](https://pypi.org/project/agentrail-python/0.6.0/) |
+| Agentrail skills | `agentrail-skills` | [v0.2.0](https://github.com/agentrail-co/agentrail-skills/releases/tag/v0.2.0) | npm `0.2.0` |
+| Agentrail CLI | `agentrail-cli` | [v0.2.0](https://github.com/agentrail-co/agentrail-cli/releases/tag/v0.2.0) | npm `0.2.0` |
 
-The Node, Go and Python SDKs offer the same features: incoming and outgoing HTTP, verified identity, milestones, structured logs, MCP calls and workflow tracking. The JavaScript packages live in [agentrail-js](https://github.com/agentrail-co/agentrail-js); [`agentrail-core`](https://www.npmjs.com/package/agentrail-core) holds what they share, for building your own integration.
+</details>
 
-## CLI for terminals and coding agents
+## GitHub contributions
 
-The [Agentrail CLI](https://github.com/agentrail-co/agentrail-cli) gives terminals and coding agents access to the tools available to their workspace role. It is not on npm yet: the `agentrail-cli` package there is a placeholder with no executable. To try the CLI, build it from source with Node.js 24 and pnpm 11.20.0:
-
-```sh
-git clone --depth 1 https://github.com/agentrail-co/agentrail-cli.git
-cd agentrail-cli
-pnpm install --frozen-lockfile
-pnpm build
-node dist/cli.js --help
-```
-
-If you're working with a coding agent, the [Agentrail skill](https://github.com/agentrail-co/agentrail-cli/blob/main/skills/agentrail/SKILL.md) walks through readiness scans, simulations, and feedback.
-
-## Explore and contribute
-
-Need an app to experiment with? Start with the [Next.js starter](https://github.com/agentrail-co/starter-nextjs), or try a fuller example: [Kanbo](https://github.com/agentrail-co/kanbo-nextjs) for task boards, [Shelfwise](https://github.com/agentrail-co/shelfwise-nextjs) for a bookshop, or [Tally](https://github.com/agentrail-co/tally-nextjs) for invoicing.
-
-Found something that could work better? Open an issue in the repository it belongs to: [JavaScript SDKs](https://github.com/agentrail-co/agentrail-js/issues), [Go SDK](https://github.com/agentrail-co/agentrail-go/issues), [Python SDK](https://github.com/agentrail-co/agentrail-python/issues) or [CLI](https://github.com/agentrail-co/agentrail-cli/issues). A minimal reproduction, the package version or commit, and the result you expected are a useful starting point. Pull requests are welcome.
+[![Daily commits to the default branches of Agentrail’s public projects over 13 weeks, excluding merges](./contributions.svg)](https://github.com/orgs/agentrail-co/repositories)
