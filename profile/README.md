@@ -20,7 +20,7 @@ Pick the repository that matches your stack, get the local tests running, and ch
 
 ### Good first picks
 
-Most labeled contributor tasks live in [`software-factory`](https://github.com/agentrail-co/software-factory). These open `good first issue` + `help wanted` picks need no model API keys or live agent accounts — check for linked PRs before starting, run `bun run check`, and sign off commits with `git commit -s`:
+Labeled `good first issue` tasks live in both [`agentrail`](https://github.com/agentrail-co/agentrail/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) and [`software-factory`](https://github.com/agentrail-co/software-factory). These open `good first issue` + `help wanted` picks need no model API keys or live agent accounts — check for linked PRs before starting, run `bun run check`, and sign off commits with `git commit -s`:
 
 - **Docs:** [Add a first-PR walkthrough to the contributor guide (`#82`)](https://github.com/agentrail-co/software-factory/issues/82)
 - **TypeScript / CLI:** [Add Rust (`Cargo.toml`) stack detection to `factory init` (`#99`)](https://github.com/agentrail-co/software-factory/issues/99) or [Java/Kotlin and Ruby stack detection (`#100`)](https://github.com/agentrail-co/software-factory/issues/100)
@@ -28,7 +28,7 @@ Most labeled contributor tasks live in [`software-factory`](https://github.com/a
 - **Offline gates (YAML):** [Add example Gate definitions for Semgrep, Trivy, and dependency license checks (`#96`)](https://github.com/agentrail-co/software-factory/issues/96)
 - **Docker & CI:** [Add starter offline verifier Dockerfiles for Rust, Java, and Ruby (`#95`)](https://github.com/agentrail-co/software-factory/issues/95) or [add a GitLab CI template and guide for `factory gate run` (`#104`)](https://github.com/agentrail-co/software-factory/issues/104)
 
-Looking for a larger feature? Browse all [`help wanted`](https://github.com/agentrail-co/software-factory/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) issues (such as [local Ollama and OpenAI-compatible providers (`#91`)](https://github.com/agentrail-co/software-factory/issues/91) or an [Aider/Goose harness adapter (`#105`)](https://github.com/agentrail-co/software-factory/issues/105)), or ask in [Discord](https://discord.gg/sH6g2jAQk). For the SDKs and skills repositories, open an issue with a reproduction or proposal — pull requests are welcome across all five repos.
+Looking for a larger feature? Browse all [`help wanted`](https://github.com/agentrail-co/software-factory/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) issues (such as [local Ollama and OpenAI-compatible providers (`#91`)](https://github.com/agentrail-co/software-factory/issues/91) or an [Aider/Goose harness adapter (`#105`)](https://github.com/agentrail-co/software-factory/issues/105)), or ask in [Discord](https://discord.gg/sH6g2jAQk). For the SDKs and skills repositories, open an issue with a reproduction or proposal — pull requests are welcome across all six repos.
 
 ## SDKs, skills, and releases
 
@@ -45,8 +45,8 @@ Looking for a larger feature? Browse all [`help wanted`](https://github.com/agen
 | JavaScript SDKs | `agentrail-edge`, `agentrail-browser`, `agentrail-node`, `agentrail-cli-sdk`, `agentrail-core` | [v0.7.1](https://github.com/agentrail-co/agentrail-js/releases/tag/v0.7.1) | npm `0.7.0` |
 | Go SDK | `agentrail-go` | [v0.7.1](https://github.com/agentrail-co/agentrail-go/releases/tag/v0.7.1) | [Go v0.7.1](https://pkg.go.dev/github.com/agentrail-co/agentrail-go@v0.7.1) |
 | Python SDK | `agentrail-python` | [v0.6.1](https://github.com/agentrail-co/agentrail-python/releases/tag/v0.6.1) | [PyPI 0.6.0](https://pypi.org/project/agentrail-python/0.6.0/) |
-| Agentrail skills | `agentrail-skills` | [v0.2.0](https://github.com/agentrail-co/agentrail-skills/releases/tag/v0.2.0) | npm `0.2.0` |
-| Agentrail CLI | `agentrail-cli` | [v0.2.0](https://github.com/agentrail-co/agentrail-cli/releases/tag/v0.2.0) | npm `0.2.0` |
+| Agentrail skills | `agentrail-skills` | [v0.3.0](https://github.com/agentrail-co/agentrail-skills/releases/tag/v0.3.0) | npm `0.2.0` |
+| Agentrail CLI | `agentrail-cli` | [cli-v0.3.0](https://github.com/agentrail-co/agentrail/releases/tag/cli-v0.3.0) | npm `0.3.0` |
 
 </details>
 
